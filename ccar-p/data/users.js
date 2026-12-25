@@ -55,7 +55,8 @@ function userStats(u) {
   const h = u.data.history || [];
   const correct = h.reduce((a, x) => a + x.correct, 0), answered = h.reduce((a, x) => a + x.total, 0);
   const best = label => { const p = h.filter(x => x.label === label).map(x => Math.round(100 * x.correct / x.total)); return p.length ? Math.max(...p) + '%' : '-'; };
-  return {tasks:Object.values(u.data.done || {}).filter(Boolean).length, answered,
+  const done = u.data.done || {};
+  return {tasks:PLAN.flatMap(d => d.tasks).filter(([id]) => done[id]).length, answered,
     accuracy:answered ? Math.round(100 * correct / answered) + '%' : '-', mockA:best('Mock A'), mockB:best('Mock B')};
 }
 

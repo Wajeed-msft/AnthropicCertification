@@ -21,8 +21,6 @@ li{margin-bottom:6px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--cp-text);text-decoration:none}
 .logo{width:30px;height:30px;border-radius:9px;background:var(--cp-accent);color:var(--cp-accent-fg);display:grid;place-items:center;font-weight:700;flex:none}
 .meta{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
-.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--cp-accent-soft);color:var(--cp-accent);white-space:nowrap}
-.pill:empty{display:none}
 .user{min-height:36px;padding:3px 10px 3px 3px;border-radius:999px;gap:6px;font-size:13px}
 .avatar{width:28px;height:28px;border-radius:50%;background:var(--cp-accent);color:var(--cp-accent-fg);display:inline-grid;place-items:center;font-weight:700;flex:none}
 .uname{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

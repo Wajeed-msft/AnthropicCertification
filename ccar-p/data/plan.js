@@ -1,29 +1,56 @@
+// Each day is about 2 hours.
 window.PLAN = [
-{day:'Today · Fri 25 Dec', time:'about 5 h', tasks:[
- ['t1','Check exam logistics: ID name matches registration; run the Pearson OnVUE system test if testing online','#cheat','15 min'],
- ['t2','Diagnostic (21 questions) to find weak domains','#diag','25 min'],
- ['t3','Integration (21%): video, lesson, drill','#learn/3','1 h 45'],
- ['t4','Try it: MCP least-privilege lab and retry simulator','#labs','30 min'],
- ['t5','Solution Design (18%): video, lesson, drill','#learn/1','1 h 30'],
- ['t6','Redo missed questions','#practice','20 min']
+{day:'Day 1', time:'2 h', tasks:[
+ ['p1a','Check exam logistics: ID name matches your registration; run the OnVUE system test if testing online','#cheat','10 min'],
+ ['p1b','Diagnostic (21 questions) to find weak domains','#diag','25 min'],
+ ['p1c','Integration (21%): watch the video chapter','#learn/3','1 h'],
+ ['p1d','Integration: read the lesson','#learn/3','25 min']
 ]},
-{day:'Sat 26 Dec', time:'about 8 h', tasks:[
- ['s1','Evaluation (17%): video, lesson, drill, eval-variance lab','#learn/4','1 h 30'],
- ['s2','Governance and Safety (16%): video, lesson, drill, approval-gate lab','#learn/5','1 h 30'],
- ['s3','Models, Prompting, Context (13%): video, lesson, drill, caching lab','#learn/2','1 h 30'],
- ['s4','Mock exam A, timed, no notes','#mock','2 h'],
- ['s5','Review every wrong answer and reread those topics','#progress','1 h']
+{day:'Day 2', time:'2 h', tasks:[
+ ['p2a','Integration: domain drill','#learn/3','20 min'],
+ ['p2b','Try it: MCP least-privilege lab and retry simulator','#labs','30 min'],
+ ['p2c','Solution Design (18%): watch the video chapter','#learn/1','55 min'],
+ ['p2d','Redo missed questions','#practice','15 min']
 ]},
-{day:'Sun 27 Dec', time:'about 6 h', tasks:[
- ['u1','Developer Productivity (8%): lesson, drill, permission and hook labs','#learn/7','1 h'],
- ['u2','Stakeholders and Lifecycle (7%): lesson, drill','#learn/6','30 min'],
- ['u3','Redo missed questions','#practice','30 min'],
- ['u4','Mock exam B, timed, at the same time of day as your real exam','#mock','2 h'],
- ['u5','Review misses; watch "Confusion Pairs" and "What Changed"','#cheat','1 h'],
- ['u6','Stop by 9 PM and sleep','#plan','']
+{day:'Day 3', time:'2 h', tasks:[
+ ['p3a','Solution Design: lesson and drill','#learn/1','40 min'],
+ ['p3b','Evaluation (17%): watch the video chapter','#learn/4','45 min'],
+ ['p3c','Evaluation: lesson and drill','#learn/4','35 min']
 ]},
-{day:'Mon 28 Dec · exam day', time:'30 min', tasks:[
- ['m1','Skim the cheat sheet once','#cheat','20 min'],
- ['m2','Check in 30 minutes early with ID; clear desk; one screen','#cheat','']
+{day:'Day 4', time:'2 h', tasks:[
+ ['p4a','Try it: eval-variance lab','#labs','15 min'],
+ ['p4b','Governance and Safety (16%): video, lesson, drill','#learn/5','1 h 20'],
+ ['p4c','Try it: approval-gate lab','#labs','10 min'],
+ ['p4d','Redo missed questions','#practice','15 min']
+]},
+{day:'Day 5', time:'2 h', tasks:[
+ ['p5a','Models, Prompting, Context (13%): video, lesson, drill','#learn/2','1 h 20'],
+ ['p5b','Try it: prompt caching lab','#labs','20 min'],
+ ['p5c','Redo missed questions','#practice','20 min']
+]},
+{day:'Day 6', time:'2 h', tasks:[
+ ['p6a','Developer Productivity (8%): video, lesson, drill','#learn/7','55 min'],
+ ['p6b','Try it: permission and hook labs','#labs','30 min'],
+ ['p6c','Stakeholders and Lifecycle (7%): lesson and drill','#learn/6','35 min']
+]},
+{day:'Day 7', time:'2 h', tasks:[
+ ['p7a','Mock exam A, timed, no notes','#mock','2 h']
+]},
+{day:'Day 8', time:'2 h', tasks:[
+ ['p8a','Review every wrong answer from Mock A','#progress','1 h'],
+ ['p8b','Reread your two weakest domains','#learn','30 min'],
+ ['p8c','Watch "Confusion Pairs" and "What Changed"','#cheat','30 min']
+]},
+{day:'Day 9', time:'2 h', tasks:[
+ ['p9a','Mock exam B, timed, at the same time of day as your exam','#mock','2 h']
+]},
+{day:'Day 10', time:'2 h', tasks:[
+ ['p10a','Review every wrong answer from Mock B','#progress','1 h'],
+ ['p10b','Redo missed questions','#practice','30 min'],
+ ['p10c','Read the cheat sheet','#cheat','30 min']
+]},
+{day:'Exam day', time:'20 min', tasks:[
+ ['pxa','Skim the cheat sheet once','#cheat','20 min'],
+ ['pxb','Check in 30 minutes early with ID; clear desk; one screen','#cheat','']
 ]}
 ];

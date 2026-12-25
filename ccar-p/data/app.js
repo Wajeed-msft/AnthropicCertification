@@ -134,7 +134,6 @@ function resultsView() {
 function tick() {
   const s = S.session, el = $('#timer'), running = !!(me() && s && !s.submitted && s.ends);
   el.hidden = !running;
-  $('#count').hidden = running;
   if (!running) return;
   const left = Math.max(0, Math.round((s.ends - Date.now()) / 1000));
   el.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + ' left';
@@ -148,7 +147,7 @@ function planView() {
   const next = all.find(([id]) => !S.done[id]);
   app.innerHTML = `<div class="dash"><div class="card hero">${ring(pct(k, all.length))}<div class="grow"><h1>Hi ${esc(me().name.split(' ')[0])}</h1><div class="muted">${k} of ${all.length} tasks done</div></div></div>
   ${next ? `<div class="card"><span class="badge">Next up</span><h2 style="margin-top:8px">${next[1]}</h2><div class="row"><a class="btn pri" href="${next[2]}">Start</a><span class="muted">${next[3]}</span></div></div>` : '<div class="card"><p class="ok">Everything is done. Good luck!</p></div>'}</div>
-  <p class="muted">Follow top to bottom. Short on time? Do domains 3, 1, 4, 5 (72% of the exam) and Mock A first.</p>` +
+  <p class="muted">10 days at about 2 hours a day. Less time? Do domains 3, 1, 4, 5 (72% of the exam) and Mock A first.</p>` +
   PLAN.map(d => {
     const done = d.tasks.filter(([id]) => S.done[id]).length;
     return `<div class="card day"><div class="head"><h2>${d.day}</h2><span class="badge">${done}/${d.tasks.length}</span></div><div class="muted">${d.time}</div>${bar(pct(done, d.tasks.length))}` + d.tasks.map(([id, t, h, m]) =>
@@ -169,7 +168,7 @@ function learnView(d) {
     app.innerHTML = '<h1>Learn</h1><p class="muted">Ordered by exam weight.</p><div class="cards">' + ORDER.map(n => {
       const l = domain(n), p = tot[n] ? pct(...tot[n]) : null;
       return `<a class="card tile" href="#learn/${n}"><div class="head"><span class="muted">Domain ${n}</span><span class="badge">${l.w}%</span></div><h2>${l.name}</h2><div class="muted">${l.topics.length} topics · ${p === null ? 'not practised yet' : 'accuracy ' + p + '%'}</div>${bar(p || 0)}</a>`;
-    }).join('') + `</div><div class="card"><h2>Videos</h2><p>${vlink(0, '10-hour full course')} (verified Oct 2026, so older than the 7 Dec exam guide: its domain weights differ, trust the ones here). Play at 1.5×.</p>
+    }).join('') + `</div><div class="card"><h2>Videos</h2><p>${vlink(0, '10-hour full course')} (recorded before the latest exam guide: its domain weights differ, trust the ones here). Play at 1.5×.</p>
     <p><a href="https://www.youtube.com/playlist?list=PLJgSL3K2FI0g" target="_blank" rel="noopener">Short episode series</a> (optional) · <a href="https://anthropic-partners.skilljar.com/path/claude-architect" target="_blank" rel="noopener">Anthropic's free Architect path</a></p></div>`;
     return;
   }
@@ -209,7 +208,7 @@ function mockView() {
   app.innerHTML = `<h1>Mock exams</h1>
   <p class="muted">70 questions, 120 minutes, weighted like the blueprint. No feedback until you submit. Never leave a blank.</p>
   ${resumeHTML()}
-  <div class="cards">${[['A', 'Saturday', mine.mockA], ['B', 'Sunday', mine.mockB]].map(([m, day, best]) =>
+  <div class="cards">${[['A', 'Day 7', mine.mockA], ['B', 'Day 9', mine.mockB]].map(([m, day, best]) =>
     `<div class="card"><div class="head"><h2>Mock ${m}</h2><span class="badge">${day}</span></div><div class="muted">Best score: ${best}</div><button class="pri" data-m="${m}">Start Mock ${m}</button></div>`).join('')}</div>
   <p class="muted">These are original practice questions, not real exam items.</p>`;
   app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => start('Mock ' + b.dataset.m, 'exam', shuffle(idsOf(b.dataset.m)), 120));
@@ -253,10 +252,10 @@ function cheatView() {
   <li>Skills: name + description always (~100 tokens), SKILL.md on trigger (&lt;5k), resources on demand</li>
   <li>Models get at least 60 days notice before retirement</li>
   <li>Rules deny → ask → allow · settings managed > CLI > local > project > user · hook blocks with exit 2</li></ul></div>
-  <div class="card"><h2>Videos for Sunday night</h2><p>${vlink(29368, 'Confusion Pairs')} · ${vlink(30322, 'What Changed Since the Guide')} · ${vlink(31103, 'How questions are written')}</p></div>
+  <div class="card"><h2>Videos for the last days</h2><p>${vlink(29368, 'Confusion Pairs')} · ${vlink(30322, 'What Changed Since the Guide')} · ${vlink(31103, 'How questions are written')}</p></div>
   <div class="card"><h2>Exam logistics</h2><ul>
   <li>Government photo ID; the name must match your registration exactly.</li>
-  <li>Online (OnVUE): run the <a href="https://system-test.onvue.com/system_test?customer=pearson_vue&clientcode=ANTHROPIC&locale=en_US" target="_blank" rel="noopener">system test</a> <b>today</b>, on the same machine and network you will use.</li>
+  <li>Online (OnVUE): run the <a href="https://system-test.onvue.com/system_test?customer=pearson_vue&clientcode=ANTHROPIC&locale=en_US" target="_blank" rel="noopener">system test</a> <b>well before exam day</b>, on the same machine and network you will use.</li>
   <li><b>Not allowed: VPN, corporate network, shared network or virtual machine.</b> Use a personal connection.</li>
   <li>Needs Windows 10 or macOS 14 or later, webcam, microphone, speakers, 6 Mbps down and 2 Mbps up.</li>
   <li>Clear desk, one screen only, no phone, watch or headphones. Restart the computer beforehand.</li>
@@ -265,8 +264,6 @@ function cheatView() {
 }
 
 function route() {
-  const days = Math.round((new Date(2026, 11, 28) - new Date().setHours(0, 0, 0, 0)) / 86400000);
-  $('#count').textContent = days > 0 ? days + ' days to exam (28 Dec)' : days === 0 ? 'Exam day. Good luck!' : '';
   $('#nav').hidden = !me();
   $('#who').innerHTML = me() ? `<button id="switch" class="user" title="Switch user" aria-label="Switch user, signed in as ${esc(me().name)}"><span class="avatar">${esc([...me().name][0].toUpperCase())}</span><span class="uname">${esc(me().name)}</span>⇄</button>` : '';
   if (!me()) { tick(); return loginView(); }
