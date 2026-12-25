@@ -156,8 +156,19 @@ function planView() {
   app.querySelectorAll('[data-t]').forEach(b => b.onchange = () => { S.done[b.dataset.t] = b.checked; save(); route(); });
 }
 
-const VID = 'https://www.youtube.com/watch?v=coG_hBRtq8I';
+const VIDEO_ID = 'coG_hBRtq8I';
+const VID = 'https://www.youtube.com/watch?v=' + VIDEO_ID;
 const vlink = (t, label) => `<a href="${VID}&t=${t}s" target="_blank" rel="noopener">${label}</a>`;
+const secs = t => t.trim().split(':').reduce((a, x) => a * 60 + +x, 0);
+
+function videoHTML(l) {
+  const to = secs(l.range.split('–')[1]), mins = Math.round((to - l.from) / 60);
+  // YouTube refuses to play inside a page opened straight from disk, so offer only the link there
+  const player = location.protocol === 'file:'
+    ? `<p><a class="btn" href="${VID}&t=${l.from}s" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>`
+    : `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}?start=${l.from}&end=${to}&rel=0&playsinline=1" title="Course video: ${esc(l.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  return `<div class="card">${player}<p class="muted">Chapter ${l.range}: ${mins} min, about ${Math.round(mins / 1.5)} at 1.5× speed. Video by sthithapragna. ${vlink(l.from, 'Open on YouTube')}</p></div>`;
+}
 
 const ORDER = [3,1,4,5,2,7,6];
 const step = (n, title, extra = '') => `<div class="step"><i>${n}</i><h2>${title}</h2>${extra}</div>`;
@@ -177,7 +188,7 @@ function learnView(d) {
   const following = domain(ORDER[ORDER.indexOf(l.d) + 1]);
   app.innerHTML = `<a class="back" href="#learn">← All domains</a>
   <h1>${l.name}</h1><span class="badge">Domain ${l.d} · ${l.w}% of the exam</span>
-  ${step(1, 'Watch')}<div class="card"><a class="btn" href="${VID}&t=${l.from}s" target="_blank" rel="noopener">▶ Course chapter ${l.range}</a></div>
+  ${step(1, 'Watch')}${videoHTML(l)}
   ${step(2, 'Read', '<button id="expand">Expand all</button>')}` +
   l.topics.map((t, i) => `<details class="topic" ${i ? '' : 'open'}><summary>${t.t}</summary><div class="body"><ul>${t.r.map(r => `<li>${r}</li>`).join('')}</ul><div class="trap"><b>Wrong-answer trap:</b> ${t.x}</div></div></details>`).join('') +
   `${step(3, 'Try it and quiz yourself')}<div class="card"><div class="row" style="margin-top:0"><button class="pri" id="drill">Drill this domain</button><a class="btn" href="#labs">Labs</a>${following ? `<a class="btn" href="#learn/${following.d}">Next: ${following.name} →</a>` : ''}</div></div>`;
