@@ -22,9 +22,8 @@ function cacheCost() {
 
 function drawCache() {
   const r = cacheCost(), save = Math.round(100 * (1 - r.cost / r.base));
-  $('#cache').innerHTML = '<table><tr><th>Prompt order</th><th>Tokens</th><th>Changes</th><th>Breakpoint after</th><th>Move</th></tr>' +
-    cacheOrder.map((b, i) => `<tr><td>${BLOCKS[b].n}</td><td>${BLOCKS[b].t.toLocaleString()}</td><td>${{no:'never', customer:'per customer', call:'every call'}[BLOCKS[b].v]}</td><td><input type="checkbox" data-bp="${i}" ${cacheBp.has(i) ? 'checked' : ''}></td><td><button data-up="${i}" ${i ? '' : 'disabled'}>↑</button></td></tr>`).join('') +
-    `</table><p>1,000 calls: <b>$${r.cost.toFixed(2)}</b> vs $${r.base.toFixed(2)} without caching. ${save >= 0 ? `<span class="ok">Saves ${save}%.</span>` : `<span class="no">Costs ${-save}% MORE: you pay write premiums and never read.</span>`}
+  $('#cache').innerHTML = cacheOrder.map((b, i) => `<div class="blk"><button data-up="${i}" ${i ? '' : 'disabled'} aria-label="Move ${BLOCKS[b].n} up">↑</button><span class="grow">${BLOCKS[b].n}<small>${BLOCKS[b].t.toLocaleString()} tokens · changes ${{no:'never', customer:'per customer', call:'every call'}[BLOCKS[b].v]}</small></span><label class="chk"><input type="checkbox" data-bp="${i}" ${cacheBp.has(i) ? 'checked' : ''}>Breakpoint</label></div>`).join('') +
+    `<p class="out">1,000 calls: <b>$${r.cost.toFixed(2)}</b> vs $${r.base.toFixed(2)} without caching. ${save >= 0 ? `<span class="ok">Saves ${save}%.</span>` : `<span class="no">Costs ${-save}% MORE: you pay write premiums and never read.</span>`}
     ${r.marks > 4 ? '<span class="no">More than 4 breakpoints is rejected by the API.</span>' : ''}</p>
     <p class="muted">Goal: get under $15. Hint: stable first, two breakpoints.</p>`;
   $('#cache').querySelectorAll('[data-bp]').forEach(c => c.onchange = () => { const i = +c.dataset.bp; c.checked ? cacheBp.add(i) : cacheBp.delete(i); drawCache(); });
@@ -106,19 +105,19 @@ function runPerm() {
 
 function labsView() {
   const sel = (id, obj) => `<select id="${id}">${Object.entries(obj).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>`;
-  const chk = (id, label, on) => `<label><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${label}</label>`;
+  const chk = (id, label, on) => `<label class="chk"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${label}</label>`;
   app.innerHTML = `<h1>Labs: try it</h1>
   <div class="card"><h2>1. Prompt caching (domain 2)</h2><p>Reorder the blocks and choose breakpoints.</p><div id="cache"></div></div>
-  <div class="card"><h2>2. Retries and duplicate payments (domain 3)</h2><div class="row">${chk('r1','Retry failed calls',true)}${chk('r2','Backoff and honour retry-after')}${chk('r3','Idempotency key')}</div><p id="retryOut"></p><p class="muted">Which single box removes duplicates? Which removes lost payments?</p></div>
-  <div class="card"><h2>3. Where do approvals go? (domain 5)</h2>${STEPS.map((s, i) => `<div>${chk('g' + i, 'Gate: ' + s[0], true)}</div>`).join('')}<div>${chk('gfile','Restrict email to the address on file')}</div><p id="gateOut"></p></div>
+  <div class="card"><h2>2. Retries and duplicate payments (domain 3)</h2>${chk('r1','Retry failed calls',true)}${chk('r2','Backoff and honour retry-after')}${chk('r3','Idempotency key')}<p id="retryOut" class="out"></p><p class="muted">Which single box removes duplicates? Which removes lost payments?</p></div>
+  <div class="card"><h2>3. Where do approvals go? (domain 5)</h2>${STEPS.map((s, i) => chk('g' + i, 'Gate: ' + s[0], true)).join('')}${chk('gfile','Restrict email to the address on file')}<p id="gateOut" class="out"></p></div>
   <div class="card"><h2>4. Is that eval result real? (domain 4)</h2>
   <div>Cases <input type="range" id="ec" min="20" max="500" step="20" value="20"> <span id="ecv"></span></div>
   <div>Trials per case <input type="range" id="et" min="1" max="5" value="1"> <span id="etv"></span></div>
   <div>True improvement <input type="range" id="eg" min="1" max="8" value="3"> <span id="egv"></span> points</div>
-  <div>${chk('ep','Same cases for both prompts (paired)')}</div><p id="evalOut"></p><p class="muted">Get the failure rate under 5%.</p></div>
+  ${chk('ep','Same cases for both prompts (paired)')}<p id="evalOut" class="out"></p><p class="muted">Get the failure rate under 5%.</p></div>
   <div class="card"><h2>5. Will this tool call run? (domain 7)</h2><p>Predict first, then change the inputs.</p>
-  <div class="row">Mode ${sel('pm', {default:'default', acceptEdits:'acceptEdits', plan:'plan', auto:'auto', dontAsk:'dontAsk', bypassPermissions:'bypassPermissions'})} Call ${sel('pc', CALLS)} Hook ${sel('ph', {none:'no hook', allow:'hook returns allow', deny:'hook returns deny'})}</div>
-  <div class="row">${chk('pd','deny rule matches')}${chk('pa','ask rule matches')}${chk('pw','allow rule matches')}${chk('pl','headless (claude -p)')}</div><p id="permOut"></p></div>
+  <div class="fields"><label>Mode ${sel('pm', {default:'default', acceptEdits:'acceptEdits', plan:'plan', auto:'auto', dontAsk:'dontAsk', bypassPermissions:'bypassPermissions'})}</label><label>Tool call ${sel('pc', CALLS)}</label><label>Hook ${sel('ph', {none:'no hook', allow:'hook returns allow', deny:'hook returns deny'})}</label></div>
+  ${chk('pd','deny rule matches')}${chk('pa','ask rule matches')}${chk('pw','allow rule matches')}${chk('pl','headless (claude -p)')}<p id="permOut" class="out"></p></div>
   <div class="card"><h2>6. Terminal lab: MCP least privilege (domain 3)</h2><p>No API key needed. The terminal labs run on your computer, from a copy of the <a href="https://github.com/Wajeed-msft/AnthropicCertification" target="_blank" rel="noopener">repository</a>. In PowerShell, from the folder that holds <code>ccar-p</code>:</p>
   <pre>cd ccar-p\\labs\\mcp
 pip install mcp

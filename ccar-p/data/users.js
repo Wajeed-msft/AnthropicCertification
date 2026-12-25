@@ -34,13 +34,14 @@ function signOut() { DB.current = null; use(null); save(); route(); }
 
 function loginView() {
   const others = Object.values(DB.users);
-  app.innerHTML = `<h1>Who is studying?</h1>
+  app.innerHTML = `<div class="login"><div class="logo">C</div><h1>Who is studying?</h1>
+  <p class="intro muted">Claude Certified Architect – Professional: lessons, labs and timed mock exams.</p>
   <div class="card"><form id="login">
-  <p><label>Name<br><input id="uname" type="text" required maxlength="80" autocomplete="name"></label></p>
-  <p><label>Email<br><input id="umail" type="email" required maxlength="120" autocomplete="email"></label></p>
-  <button class="pri" type="submit">Start</button></form>
+  <label>Name<input id="uname" type="text" required maxlength="80" autocomplete="name"></label>
+  <label>Email<input id="umail" type="email" required maxlength="120" autocomplete="email"></label>
+  <button class="pri" type="submit">Start studying</button></form>
   <p class="muted">No password. Your name, email and progress stay in this browser and are not sent anywhere. Others using this browser can see them.</p></div>
-  ${others.length ? `<div class="card"><h2>Continue as</h2><div class="row">${others.map(u => `<button data-u="${esc(u.email)}">${esc(u.name)}</button>`).join('')}</div></div>` : ''}`;
+  ${others.length ? `<div class="card"><h2>Continue as</h2><div class="row">${others.map(u => `<button class="user" data-u="${esc(u.email)}"><span class="avatar">${esc([...u.name][0].toUpperCase())}</span>${esc(u.name)}</button>`).join('')}</div></div>` : ''}</div>`;
   $('#login').onsubmit = e => {
     e.preventDefault();
     const name = $('#uname').value.trim(), email = $('#umail').value.trim();
@@ -59,8 +60,8 @@ function userStats(u) {
 }
 
 function usersHTML() {
-  return `<div class="card"><h2>Everyone on this device</h2><table><tr><th>Name</th><th>Email</th><th>Plan tasks</th><th>Answered</th><th>Accuracy</th><th>Best Mock A</th><th>Best Mock B</th></tr>` +
-    Object.values(DB.users).map(u => { const s = userStats(u); return `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${s.tasks}</td><td>${s.answered}</td><td>${s.accuracy}</td><td>${s.mockA}</td><td>${s.mockB}</td></tr>`; }).join('') + '</table></div>';
+  return `<div class="card"><h2>Everyone on this device</h2><div class="tw"><table><tr><th>Name</th><th>Email</th><th>Plan tasks</th><th>Answered</th><th>Accuracy</th><th>Best Mock A</th><th>Best Mock B</th></tr>` +
+    Object.values(DB.users).map(u => { const s = userStats(u); return `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${s.tasks}</td><td>${s.answered}</td><td>${s.accuracy}</td><td>${s.mockA}</td><td>${s.mockB}</td></tr>`; }).join('') + '</table></div></div>';
 }
 
 function downloadReport() {
